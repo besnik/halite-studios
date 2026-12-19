@@ -1,0 +1,40 @@
+# Publishes main to the production of the Cloudflare Worker `www`
+# (https://www.halitestudios.workers.dev/). The site has no build step: Wrangler
+# uploads the repository root without the files in .assetsignore.
+# Only main is published: a manual start from another branch publishes nothing.
+# A bad release is rolled back in Cloudflare (Deployments) or with `wrangler rollback`.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deployment at a time; a newer push waits instead of cancelling a running one.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  worker:
+    name: Cloudflare prod
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      # Wrangler's exact version is written in deploy.yml, preview.yml and
+      # preview-delete.yml; change the three together.
+      - name: Deploy the Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: npx --yes wrangler@4.173.1 deploy
