@@ -2,7 +2,7 @@
 
 The website of **Halite Studios** — the label of Slavomir Hudak's hobby projects.
 
-- **Site:** https://www.halitestudios.workers.dev/ (not deployed yet)
+- **Site:** https://www.halitestudios.workers.dev/
 
 ## Projects
 
