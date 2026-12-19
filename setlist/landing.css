@@ -350,7 +350,7 @@ details p {
   padding-bottom: 6px;
 }
 
-/* Who makes it */
+/* Author */
 .maker {
   margin-bottom: 8px;
   font: 700 19px var(--font-display);
@@ -362,10 +362,4 @@ footer {
   border-top: 1px solid var(--color-line);
   font-size: 14px;
   color: var(--color-muted);
-}
-footer .wrap {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px 20px;
 }
