@@ -1,0 +1,10 @@
+# Files that typically hold secrets — never commit them.
+.env
+.env.*
+*.pem
+*.key
+
+# Local tooling
+node_modules/
+.wrangler/
+.DS_Store
