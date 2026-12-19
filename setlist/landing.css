@@ -1,0 +1,371 @@
+/* Styles of the Setlist landing page. The colour, type and spacing values are
+   copied from the app's design tokens (besnik/setlist, app/styles/tokens.css):
+   the Orange accent only, light and dark by the system setting. They are copied,
+   not linked, so the page does not change when the app's styles do. */
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/bricolage-grotesque-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "DM Sans";
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/dm-sans-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "DM Sans";
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/dm-sans-600.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: light dark;
+  --color-bg: #f3f4f6;
+  --color-surface: #ffffff;
+  --color-ink: #14171c;
+  --color-muted: #677081;
+  --color-line: #e1e4e9;
+  --color-accent: #e8501f;
+  --color-tint: #fdece5;
+  --color-accent-fill: #c2410c;
+  --color-on-accent: #ffffff;
+
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+
+  --radius-card: 14px;
+  --radius-pill: 999px;
+  --touch-min: 44px;
+  --content-max: 720px;
+  --content-wide: 960px;
+  --gutter: 16px;
+}
+
+@media (min-width: 600px) {
+  :root {
+    --gutter: 24px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0e1013;
+    --color-surface: #171a1f;
+    --color-ink: #eceef2;
+    --color-muted: #9aa1ad;
+    --color-line: #2a2f38;
+    --color-accent: #ff7a4d;
+    --color-tint: #2a1a14;
+    --color-accent-fill: #ff7a4d;
+    --color-on-accent: #0e1013;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font: 400 16px/1.45 var(--font-body);
+  overflow-x: clip;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+h1 {
+  font-size: clamp(30px, 7vw, 44px);
+  line-height: 1.08;
+}
+h2 {
+  font-size: clamp(24px, 5vw, 30px);
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+h3 {
+  margin: 12px 0 4px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+p {
+  margin: 0 0 12px;
+}
+a {
+  color: var(--color-accent);
+}
+a:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.wrap {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+section {
+  padding: 40px 0;
+}
+section + section {
+  border-top: 1px solid var(--color-line);
+}
+
+/* Header */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 14px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 22px var(--font-display);
+  color: var(--color-ink);
+  text-decoration: none;
+}
+.brand img {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+}
+.studio {
+  padding: 10px 0;
+  font-size: 14px;
+  color: var(--color-muted);
+  text-decoration: none;
+}
+.studio:hover {
+  color: var(--color-ink);
+}
+
+/* Screenshots */
+.shot {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+/* Hero: one column on a phone; text left and the screenshot right from 720 px */
+.hero {
+  padding-top: 24px;
+}
+.lead {
+  max-width: 36em;
+  margin: 14px 0 22px;
+  font-size: 18px;
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-min);
+  padding: 0 22px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  color: var(--color-ink);
+  font: 600 16px var(--font-body);
+  text-decoration: none;
+}
+.button.primary {
+  border-color: var(--color-accent-fill);
+  background: var(--color-accent-fill);
+  color: var(--color-on-accent);
+}
+@media (max-width: 359px) {
+  .buttons {
+    flex-direction: column;
+  }
+}
+.status {
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+.hero .shot {
+  width: min(300px, 78%);
+  margin: 32px auto 0;
+}
+@media (min-width: 720px) {
+  .top,
+  .hero .wrap {
+    max-width: var(--content-wide);
+  }
+  .hero .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: center;
+  }
+  .hero .shot {
+    width: min(300px, 100%);
+    margin: 0 auto;
+  }
+}
+
+/* How it works: three cards, side by side from 900 px */
+.steps {
+  display: grid;
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.steps li {
+  padding: 16px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+.steps .shot {
+  width: min(260px, 70%);
+  margin: 16px auto 0;
+}
+.number {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-inline-end: 8px;
+  border-radius: 50%;
+  background: var(--color-tint);
+  color: var(--color-accent);
+  font-size: 14px;
+  font-weight: 700;
+  vertical-align: 1px;
+}
+@media (min-width: 900px) {
+  .how .wrap {
+    max-width: var(--content-wide);
+  }
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .steps .shot {
+    width: 100%;
+  }
+}
+
+/* What you get */
+.features {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.features li {
+  padding-inline-start: 16px;
+  border-inline-start: 2px solid var(--color-line);
+}
+@media (min-width: 640px) {
+  .features {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 28px;
+  }
+}
+b {
+  font-weight: 600;
+}
+
+/* Install */
+.ways {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0;
+  padding: 0;
+  list-style: none;
+}
+.ways li {
+  padding: 12px 16px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+.note {
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+/* Questions */
+details {
+  border-top: 1px solid var(--color-line);
+}
+details:last-of-type {
+  border-bottom: 1px solid var(--color-line);
+}
+summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--touch-min);
+  padding: 10px 0;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary::after {
+  content: "+";
+  margin-inline-start: auto;
+  color: var(--color-muted);
+  font-size: 20px;
+}
+details[open] summary::after {
+  content: "\2013";
+}
+summary:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+details p {
+  padding-bottom: 6px;
+}
+
+/* Who makes it */
+.maker {
+  margin-bottom: 8px;
+  font: 700 19px var(--font-display);
+}
+
+/* Footer */
+footer {
+  padding: 24px 0 40px;
+  border-top: 1px solid var(--color-line);
+  font-size: 14px;
+  color: var(--color-muted);
+}
+footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 20px;
+}
