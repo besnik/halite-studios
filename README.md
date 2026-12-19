@@ -12,7 +12,9 @@ The website of **Halite Studios** — the label of Slavomir Hudak's hobby projec
 
 ## How the site is built
 
-Plain HTML and CSS, no build step. The studio home page lives at the root of the repository; each project has its own folder. Cloudflare publishes every merge to `main` and gives every branch a preview address.
+Plain HTML and CSS, no build step. The studio home page lives at the root of the repository; each project has its own folder.
+
+The site is the Cloudflare Worker `www` with static assets only ([wrangler.jsonc](wrangler.jsonc)). Workers Builds, connected to this repository in the Cloudflare dashboard, publishes every merge to `main` and gives every other branch a preview address. Files that are not part of the site are listed in [.assetsignore](.assetsignore).
 
 Working on the site (people and AI agents): read [AGENTS.md](AGENTS.md).
 

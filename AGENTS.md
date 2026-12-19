@@ -28,13 +28,14 @@ Everything in the repository — pages, code, comments, docs, commits, branch na
 - Each page sets its `lang` attribute, a title and a description.
 - No analytics, cookies or third-party scripts and fonts unless the owner decides so — a project's privacy notice must change with them.
 - No secrets in the repository.
+- **Everything in the repository is published** except the files listed in `.assetsignore` (dotfiles, Markdown, the licence, `wrangler.jsonc`). A new file that is not part of the site goes there.
 - **Licence:** © Slavomir Hudak, all rights reserved ([LICENSE](LICENSE)). Add only content that the owner made or may use; never third-party images, fonts or music without a licence that allows it.
 
 ## How changes are made
 
 - **One change = one branch = one pull request.** Never push to `main`; `main` is protected.
 - Branch names: `<type>/<short-description>`, e.g. `feat/setlist-page`, `fix/home-links`. Commit messages: `<type>: <summary>`. Types: `feat`, `fix`, `docs`, `chore`, `style`.
-- Every branch gets its own preview address from Cloudflare; check the change there before asking for review.
+- Every branch gets its own preview address from Cloudflare (`<branch>-www.halitestudios.workers.dev`, not indexed by search engines); check the change there before asking for review.
 - The owner reviews and merges. Merging to `main` publishes the site.
 - No milestones, roadmap or task tables here: changes are ad hoc.
 - No links to AI sessions or chats and no tool attribution in commits, pull requests or files.
