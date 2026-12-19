@@ -35,7 +35,7 @@ Everything in the repository — pages, code, comments, docs, commits, branch na
 
 - **One change = one branch = one pull request.** Never push to `main`; `main` is protected.
 - Branch names: `<type>/<short-description>`, e.g. `feat/setlist-page`, `fix/home-links`. Commit messages: `<type>: <summary>`. Types: `feat`, `fix`, `docs`, `chore`, `style`.
-- Every branch gets its own preview address from Cloudflare (`<branch>-www.halitestudios.workers.dev`, not indexed by search engines); check the change there before asking for review.
+- Every pull request gets its own preview address (`pr-<number>-www.halitestudios.workers.dev`, not indexed by search engines; linked in the summary of its *Preview* run); check the change there before asking for review.
 - The owner reviews and merges. Merging to `main` publishes the site.
 - No milestones, roadmap or task tables here: changes are ad hoc.
 - No links to AI sessions or chats and no tool attribution in commits, pull requests or files.

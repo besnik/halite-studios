@@ -1,0 +1,59 @@
+# Publishes every pull request as a Cloudflare preview of the Worker `www`,
+# named `pr-<number>`, and links its address in the run's summary. Cloudflare
+# serves workers.dev previews with `X-Robots-Tag: noindex`.
+# Pull requests from forks get no preview (their runs never see the secrets).
+# It runs on pull_request, never pull_request_target: a pull request's code must
+# never run with the secrets of the base repository.
+# preview-delete.yml deletes the preview when the pull request is closed.
+name: Preview
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+# A newer push to the same pull request cancels its older run.
+concurrency:
+  group: preview-${{ github.head_ref }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    name: Cloudflare preview
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      # The pull request's own commit, not the merge commit: the preview shows the branch as it is.
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      # Wrangler's exact version is written in deploy.yml, preview.yml and
+      # preview-delete.yml; change the three together. The preview name is the
+      # pull request's number, never the branch name: that is text anyone who
+      # pushes a branch chooses.
+      - name: Publish the preview
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PREVIEW_NAME: pr-${{ github.event.pull_request.number }}
+          WRANGLER_OUTPUT_FILE_PATH: ${{ runner.temp }}/wrangler-output.ndjson
+          WRANGLER_SEND_METRICS: 'false'
+        run: npx --yes wrangler@4.173.1 preview --name "$PREVIEW_NAME"
+      # Wrangler writes one JSON object per line to its output file; the entry of
+      # type "preview" holds the preview's addresses.
+      - name: Link the preview in the run's summary
+        env:
+          WRANGLER_OUTPUT_FILE_PATH: ${{ runner.temp }}/wrangler-output.ndjson
+        run: |
+          node -e '
+            const lines = require("node:fs").readFileSync(process.env.WRANGLER_OUTPUT_FILE_PATH, "utf8").split("\n").filter(Boolean);
+            const entry = lines.map((line) => JSON.parse(line)).findLast((item) => item.type === "preview");
+            const urls = (entry?.preview_urls ?? []).map((url) => (typeof url === "string" ? url : JSON.stringify(url)));
+            if (!urls.length) throw new Error("Wrangler reported no preview address.");
+            console.log(`### Preview\n\n${urls.map((url) => `- ${url}`).join("\n")}`);
+          ' >> "$GITHUB_STEP_SUMMARY"
