@@ -1,0 +1,16 @@
+// Cloudflare Worker `www`: the whole site, static assets only (no Worker code).
+// Workers Builds (connected to this repository in the Cloudflare dashboard) runs
+// `npx wrangler deploy` on every merge to `main` -> https://www.halitestudios.workers.dev/
+// and `npx wrangler preview` on every other branch -> <branch>-www.halitestudios.workers.dev,
+// which Cloudflare serves with `X-Robots-Tag: noindex`. No account ID or token here.
+{
+  "name": "www",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    // The repository root is the site; .assetsignore keeps the repository's own files out.
+    "directory": "./"
+  },
+  "workers_dev": true,
+  "preview_urls": true,
+  "previews": {}
+}
