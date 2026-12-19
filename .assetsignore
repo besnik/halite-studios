@@ -1,0 +1,8 @@
+# Files of the repository that are not part of the site: never uploaded by
+# `wrangler deploy` or `wrangler preview` (gitignore syntax). Everything else
+# in the repository is published, so a new file that is not a page goes here.
+.*
+*.md
+LICENSE
+wrangler.jsonc
+node_modules/
