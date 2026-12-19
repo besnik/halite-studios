@@ -18,5 +18,4 @@ Working on the site (people and AI agents): read [AGENTS.md](AGENTS.md).
 
 ## Licence
 
-- **Code** (HTML, CSS, JavaScript, configuration): [MIT](LICENSE).
-- **Content** (texts, screenshots, images, videos, logos and the names *Halite Studios* and of the projects): © Slavomir Hudak, all rights reserved, unless a page says otherwise.
+© 2026 Slavomir Hudak. All rights reserved — see [LICENSE](LICENSE).

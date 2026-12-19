@@ -28,7 +28,7 @@ Everything in the repository — pages, code, comments, docs, commits, branch na
 - Each page sets its `lang` attribute, a title and a description.
 - No analytics, cookies or third-party scripts and fonts unless the owner decides so — a project's privacy notice must change with them.
 - No secrets in the repository.
-- **Licence:** code is MIT ([LICENSE](LICENSE)); content (texts, screenshots, images, videos, logos, names) is all rights reserved — see the README. Add only content that the owner made or may use; never third-party images, fonts or music without a licence that allows it.
+- **Licence:** © Slavomir Hudak, all rights reserved ([LICENSE](LICENSE)). Add only content that the owner made or may use; never third-party images, fonts or music without a licence that allows it.
 
 ## How changes are made
 
