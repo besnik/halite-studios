@@ -272,6 +272,28 @@ section + section {
   }
 }
 
+/* Live room: the text, then two pictures side by side; two columns from 720 px */
+.room .wrap {
+  display: grid;
+  gap: 28px;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+}
+@media (min-width: 720px) {
+  .room .wrap {
+    max-width: var(--content-wide);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 40px;
+    align-items: center;
+  }
+}
+
 /* What you get */
 .features {
   display: grid;
