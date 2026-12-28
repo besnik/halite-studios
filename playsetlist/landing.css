@@ -156,6 +156,10 @@ section + section {
   color: var(--color-ink);
   text-decoration: none;
 }
+/* The first word of the name in orange, as in the logo. */
+.brand-play {
+  color: var(--color-accent);
+}
 .brand img {
   width: 36px;
   height: 36px;
