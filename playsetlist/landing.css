@@ -452,6 +452,42 @@ section details p {
   font: 700 19px var(--font-display);
 }
 
+/* The profiles on social networks. The icons are from Simple Icons (CC0), in the
+   colour of the text; nothing is loaded from the networks. */
+.follow {
+  margin: 20px 0 10px;
+  font-weight: 600;
+}
+.profiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.profiles a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--touch-min);
+  padding: 0 16px 0 13px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.profiles a:hover {
+  border-color: var(--color-accent);
+}
+.profiles svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+
 /* Footer */
 footer {
   padding: 24px 0 40px;
