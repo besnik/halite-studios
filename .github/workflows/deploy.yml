@@ -1,5 +1,5 @@
 # Publishes main to the production of the Cloudflare Worker `www`
-# (https://www.halitestudios.workers.dev/). The site has no build step: Wrangler
+# (https://halitestudios.dev/). The site has no build step: Wrangler
 # uploads the repository root without the files in .assetsignore.
 # Only main is published: a manual start from another branch publishes nothing.
 # A bad release is rolled back in Cloudflare (Deployments) or with `wrangler rollback`.
