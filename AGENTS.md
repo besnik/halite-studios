@@ -8,19 +8,19 @@ The website of **Halite Studios**, the label of the owner's hobby projects: a st
 
 ## Language
 
-Everything in the repository — pages, code, comments, docs, commits, branch names, pull requests — is in **English**. Translations of a page, when they come, live next to it (for example `/setlist/sk/`).
+Everything in the repository — pages, code, comments, docs, commits, branch names, pull requests — is in **English**. Translations of a page, when they come, live next to it (for example `/playsetlist/sk/`).
 
 ## Structure
 
 | Path | What it is | Owner |
 |---|---|---|
 | `/` (files at the root: `index.html`, shared assets) | The studio home page | This repository — edited in a session on `halite-studios` |
-| `/setlist/` | The landing page of [Setlist](https://github.com/besnik/setlist) | The Setlist project — planned and specified in its repository, edited here |
+| `/playsetlist/` | The landing page of [Setlist](https://github.com/besnik/setlist) | The Setlist project — planned and specified in its repository, edited here |
 | `/<project>/` | A future project | That project |
 
 - **One folder per project.** A project changes only its own folder. A change outside it (the home page, shared assets, these rules) is a separate pull request.
 - **One source of truth.** A project's page is edited here, never copied from or synced with the project's repository. Planning (milestones, specs, tasks) stays in the project's own repository; this repository has none.
-- Links between pages are relative, so the site works on every preview address and on a later own domain.
+- Links between pages are relative, so the site works on every preview address.
 
 ## How pages are built
 

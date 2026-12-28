@@ -1,6 +1,6 @@
 // Cloudflare Worker `www`: the whole site, static assets only (no Worker code).
 // GitHub Actions publish it: deploy.yml runs `wrangler deploy` on every merge to `main`
-// -> https://www.halitestudios.workers.dev/; preview.yml runs `wrangler preview` on every
+// -> https://halitestudios.dev/; preview.yml runs `wrangler preview` on every
 // pull request -> pr-<number>-www.halitestudios.workers.dev, which Cloudflare serves with
 // `X-Robots-Tag: noindex`. The account and the token come from the CLOUDFLARE_ACCOUNT_ID
 // and CLOUDFLARE_API_TOKEN secrets of the repository, never from here.
@@ -11,7 +11,10 @@
     // The repository root is the site; .assetsignore keeps the repository's own files out.
     "directory": "./"
   },
-  "workers_dev": true,
+  // The site is only on its own domain, halitestudios.dev: the domain is attached to this Worker
+  // in Cloudflare (Workers & Pages -> www -> Domains), not here, because the token of GitHub
+  // Actions may not change domains. Previews stay on workers.dev (`preview_urls`).
+  "workers_dev": false,
   "preview_urls": true,
   "previews": {}
 }
