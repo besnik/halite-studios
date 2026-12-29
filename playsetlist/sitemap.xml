@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The pages of Setlist for search engines, sent to them by hand (Google Search Console).
+     A new language page is added here. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://halitestudios.dev/playsetlist/</loc></url>
+  <url><loc>https://halitestudios.dev/playsetlist/sk/</loc></url>
+  <url><loc>https://halitestudios.dev/playsetlist/cs/</loc></url>
+  <url><loc>https://halitestudios.dev/playsetlist/de/</loc></url>
+</urlset>
