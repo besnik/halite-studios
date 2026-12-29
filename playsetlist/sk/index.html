@@ -5,17 +5,69 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Play Setlist — aplikácia na piesne a setlisty pre gitaristov a muzikantov</title>
-  <meta name="description" content="Aplikácia na piesne a setlisty pre gitaristov a muzikantov. Pridaj si piesne, vytvor setlisty a začni koncert — aj offline.">
+  <title>Play Setlist — pesničky, akordy a setlisty pre kapely</title>
+  <meta name="description" content="Pesničky s akordmi a setlisty pre gitaristov a kapely. Tvoj spevník vždy poruke, doma aj na koncerte. Offline, zadarmo a bez účtu.">
   <link rel="canonical" href="https://halitestudios.dev/playsetlist/sk/">
   <link rel="alternate" hreflang="en" href="https://halitestudios.dev/playsetlist/">
   <link rel="alternate" hreflang="sk" href="https://halitestudios.dev/playsetlist/sk/">
   <link rel="alternate" hreflang="cs" href="https://halitestudios.dev/playsetlist/cs/">
   <link rel="alternate" hreflang="de" href="https://halitestudios.dev/playsetlist/de/">
   <link rel="alternate" hreflang="x-default" href="https://halitestudios.dev/playsetlist/">
+  <!-- The preview of a shared link: the same title and description as above, and a picture
+       (1200 x 630 px) at its published address, because social networks need the whole address. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Play Setlist">
+  <meta property="og:locale" content="sk_SK">
+  <meta property="og:url" content="https://halitestudios.dev/playsetlist/sk/">
+  <meta property="og:title" content="Play Setlist — pesničky, akordy a setlisty pre kapely">
+  <meta property="og:description" content="Pesničky s akordmi a setlisty pre gitaristov a kapely. Tvoj spevník vždy poruke, doma aj na koncerte. Offline, zadarmo a bez účtu.">
+  <meta property="og:image" content="https://halitestudios.dev/playsetlist/images/sk/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Play Setlist: tvoje pesničky, akordy a setlisty, pripravené na koncert">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../images/favicon-48.png" sizes="48x48">
   <link rel="preload" href="../fonts/bricolage-grotesque-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../landing.css">
+  <!-- What the app is, for search engines. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Play Setlist",
+    "alternateName": "Setlist",
+    "url": "https://playsetlist.halitestudios.dev/",
+    "mainEntityOfPage": "https://halitestudios.dev/playsetlist/sk/",
+    "description": "Pesničky s akordmi a setlisty pre gitaristov a kapely. Tvoj spevník vždy poruke, doma aj na koncerte. Offline, zadarmo a bez účtu.",
+    "image": "https://halitestudios.dev/playsetlist/images/sk/share.jpg",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Android, iOS, Windows, macOS, Linux",
+    "inLanguage": [
+      "en",
+      "sk",
+      "cs",
+      "de"
+    ],
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EUR"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Slavomir Hudak",
+      "url": "https://halitestudios.dev/"
+    },
+    "sameAs": [
+      "https://github.com/besnik/setlist",
+      "https://www.youtube.com/@playsetlist",
+      "https://www.instagram.com/playsetlist",
+      "https://www.facebook.com/playsetlist"
+    ],
+    "keywords": "pesničky, piesne, akordy, texty piesní, spevník, setlist, playlist, kapela, gitara, ChordPro, offline, zadarmo, bez účtu"
+  }
+  </script>
 </head>
 <body>
 
@@ -37,12 +89,12 @@
     <div class="wrap">
       <div>
         <h1>Tvoje piesne a setlisty, pripravené na koncert</h1>
-        <p class="lead">Play Setlist je jednoduchá aplikácia na piesne pre gitaristov a muzikantov. Pridaj si piesne, zostav setlist a zahraj ho na pódiu — aj offline.</p>
+        <p class="lead">Play Setlist je jednoduchý spevník pre gitaristov a kapely. Pridaj si pesničky s akordmi, zostav setlist a zahraj ho na pódiu, aj offline. Zadarmo a bez účtu.</p>
         <div class="buttons">
           <a class="button primary" href="https://playsetlist.halitestudios.dev/">Otvoriť aplikáciu</a>
           <a class="button" href="https://playsetlist.halitestudios.dev/guide/sk">Čítať príručku</a>
         </div>
-        <p class="status">Zadarmo a pripravená na používanie — stále do nej niečo pridávam.</p>
+        <p class="status">Pripravený na používanie — stále do neho niečo pridávam.</p>
       </div>
       <img class="shot" src="../images/sk/song-460.webp" srcset="../images/sk/song-460.webp 460w, ../images/sk/song-920.webp 920w" sizes="300px" width="460" height="860" alt="Pieseň s textom a zvýraznenými akordmi">
     </div>
@@ -74,7 +126,7 @@
   <section class="room">
     <div class="wrap">
       <div>
-        <h2>Live room: celá kapela pri tej istej piesni</h2>
+        <h2>Live room: zdieľaj setlist s celou kapelou</h2>
         <p>Spusti miestnosť zo setlistu a pošli kapele PIN alebo odkaz. Každého pustíš dnu ty a každý dostane setlist na svoje zariadenie. Keď prejdeš na ďalšiu pieseň, prejdú na ňu aj obrazovky ostatných.</p>
         <p>Účet nepotrebuje nikto. Ak vypadne spojenie, všetci môžu hrať ďalej: setlist už majú na svojom zariadení.</p>
         <p class="note">Spustiť miestnosť sa zatiaľ dá iba na pozvanie. Na vstup stačí PIN.</p>
@@ -119,6 +171,7 @@
   <section>
     <div class="wrap">
       <h2>Otázky</h2>
+      <details><summary>Čo je setlist?</summary><p>Playlist pre kapelu: zoznam pesničiek v poradí, v akom ich budete hrať na koncerte, skúške alebo jame.</p></details>
       <details><summary>Je zadarmo?</summary><p>Áno. Setlist je zadarmo a má <a href="https://github.com/besnik/setlist">otvorený zdrojový kód</a> pod licenciou MIT.</p></details>
       <details><summary>Funguje bez internetu?</summary><p>Áno. Aplikáciu raz otvor s pripojením, aby sa mohla uložiť do zariadenia. Potom sa spustí a funguje offline. Pripojenie potrebujú iba videá z YouTube, sync a live room. Aj setlist, ktorý ti z live room zostane, zahráš offline.</p></details>
       <details><summary>Kde sú uložené moje piesne?</summary><p>Na tvojom zariadení, v prehliadači. Zálohuj si ich cez Zálohovať všetko na obrazovke Piesne a kópiu maj aj niekde inde. Sync cez tvoj vlastný Google Drive je dobrovoľný a nie je to záloha. Ak spustíš live room, setlist miestnosti s piesňami prejde cez server aplikácie a vymaže sa tam, keď miestnosť skončí, najneskôr po 24 hodinách. Ľuďom, ktorých pustíš dnu, zostane kópia. Čo Setlist robí s tvojimi údajmi: <a href="https://playsetlist.halitestudios.dev/terms/sk">Podmienky a súkromie</a>.</p></details>
