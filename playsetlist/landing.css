@@ -312,6 +312,82 @@ section + section {
   }
 }
 
+/* On a phone the video comes right after the buttons, so the hero has no screenshot
+   there; its loading="lazy" keeps the hidden picture from being downloaded. */
+@media (max-width: 719px) {
+  .hero .shot {
+    display: none;
+  }
+}
+
+/* The video: a picture that links to YouTube; video.js plays it in the same place */
+.video-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 16px;
+  margin-bottom: 16px;
+}
+.video-head > * {
+  margin: 0;
+}
+.poster {
+  position: relative;
+  display: block;
+  border-radius: var(--radius-card);
+  box-shadow: 0 14px 40px rgb(120 40 10 / 0.18);
+}
+.poster:focus-visible {
+  outline-offset: 4px;
+}
+.poster img {
+  width: 100%;
+  border-radius: inherit;
+}
+/* The button lies on the picture, so its colours are the picture's in both themes. */
+.play {
+  position: absolute;
+  inset: 0;
+  width: 60px;
+  height: 60px;
+  margin: auto;
+  border-radius: 50%;
+  background: #fff9ef;
+  color: #c2410c;
+  box-shadow: 0 6px 22px rgb(60 15 0 / 0.38);
+  transition: transform 0.2s, background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+.poster:hover .play,
+.poster:focus-visible .play {
+  background: #14171c;
+  color: #fff9ef;
+  box-shadow: 0 0 0 8px rgb(255 249 239 / 0.45);
+  transform: scale(1.1);
+}
+.player {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: #000;
+}
+@media (min-width: 720px) {
+  .video .wrap {
+    max-width: var(--content-wide);
+  }
+  .play {
+    width: 104px;
+    height: 104px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .play {
+    transition: none;
+  }
+}
+
 /* How it works: three cards, side by side from 900 px */
 .steps {
   display: grid;
