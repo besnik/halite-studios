@@ -14,7 +14,7 @@ Everything in the repository — pages, code, comments, docs, commits, branch na
 
 | Path | What it is | Owner |
 |---|---|---|
-| `/` (files at the root: `index.html`, shared assets) | The studio home page | This repository — edited in a session on `halite-studios` |
+| `/` (files at the root: `index.html`, its translation `sk/`, shared assets) | The studio home page | This repository — edited in a session on `halite-studios` |
 | `/playsetlist/` | The landing page of [Setlist](https://github.com/besnik/setlist) | The Setlist project — planned and specified in its repository, edited here |
 | `/<project>/` | A future project | That project |
 
